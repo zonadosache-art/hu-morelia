@@ -826,8 +826,18 @@
     const CHAT_IA = false;
     const WHATSAPP = '5214439330468';
     const VIDEO_STORAGE_KEY = 'hu_morelia_video_url_v1';
-const LOGO = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="100" fill="#050505"/><circle cx="100" cy="100" r="92" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.5"/><g transform="translate(20, 42) scale(0.4)" fill="#0a0a0a" stroke="#d4af37" stroke-width="3"><path d="M200 218 C115 215, 42 185, 22 145 C78 148, 138 174, 200 218 Z"/><path d="M200 218 C285 215, 358 185, 378 145 C322 148, 262 174, 200 218 Z"/><path d="M200 218 C112 198, 62 145, 58 92 C112 108, 162 152, 200 218 Z"/><path d="M200 218 C288 198, 338 145, 342 92 C288 108, 238 152, 200 218 Z"/><path d="M200 218 C134 185, 108 118, 118 52 C162 82, 188 142, 200 218 Z"/><path d="M200 218 C266 185, 292 118, 282 52 C238 82, 212 142, 200 218 Z"/><path d="M200 218 C162 175, 152 105, 200 24 C248 105, 238 175, 200 218 Z"/></g></svg>`);
-    const $ = id => document.getElementById(id);
+const LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+        <rect width="400" height="260" fill="#050505"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C115 215, 42 185, 22 145 C78 148, 138 174, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C285 215, 358 185, 378 145 C322 148, 262 174, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C112 198, 62 145, 58 92 C112 108, 162 152, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C288 198, 338 145, 342 92 C288 108, 238 152, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C134 185, 108 118, 118 52 C162 82, 188 142, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C266 185, 292 118, 282 52 C238 82, 212 142, 200 218 Z"/>
+        <path fill="#0a0a0a" stroke="#d4af37" stroke-width="6" d="M200 218 C162 175, 152 105, 200 24 C248 105, 238 175, 200 218 Z"/>
+      </svg>`
+    );    const $ = id => document.getElementById(id);
     const configured = !SUPABASE_URL.includes('TU-PROYECTO') && !SUPABASE_KEY.includes('TU_CLAVE');
     const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
