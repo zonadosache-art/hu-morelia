@@ -1413,9 +1413,13 @@ function tierTableHTML(p, qty = 0) {
       let total = 0;
       $('cartCount').textContent = state.cart.reduce((sum, i) => sum + i.qty, 0);
       $('cartItems').innerHTML = state.cart.map(item => {
+let total = 0;
+      $('cartCount').textContent = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      $('cartItems').innerHTML = state.cart.map(item => {
         const p = state.products.find(x => x.id === item.id); if (!p) return '';
-        total += Number(p.price) * item.qty;
-        return `<div class="list-row"><span>${esc(p.name)}<br /><strong>${money(p.price * item.qty)}</strong></span><span class="row"><button type="button" data-action="less" data-id="${p.id}">−</button>${item.qty}<button type="button" data-action="add" data-id="${p.id}">+</button></span></div>`;
+        const up = unitPrice(p, item.qty);
+        total += up * item.qty;
+        return `<div class="list-row"><span>${esc(p.name)} <small>(${money(up)} c/u)</small><br /><strong>${money(up * item.qty)}</strong></span><span class="row"><button type="button" data-action="less" data-id="${p.id}">−</button>${item.qty}<button type="button" data-action="add" data-id="${p.id}">+</button></span></div>`;
       }).join('') || '<p class="muted">Carrito vacío.</p>';
       $('cartTotal').textContent = money(total);
       $('filesGuest').hidden = !!user; $('filesUser').hidden = !user;
