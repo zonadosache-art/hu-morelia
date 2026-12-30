@@ -29,7 +29,31 @@
       --body: 'Montserrat', system-ui, sans-serif;
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
+/* ... todo tu CSS actual ... */
 
+    .tier-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .35rem;
+      margin: .35rem 0 .5rem;
+      font-size: .74rem;
+    }
+    .tier-pill {
+      display: flex;
+      justify-content: space-between;
+      padding: .28rem .55rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--muted);
+    }
+    .tier-pill b { color: var(--accent2); }
+    .tier-pill.active {
+      border-color: var(--accent);
+      color: var(--accent2);
+      background: rgba(212, 175, 55, .12);
+    }
+  </style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { background: var(--bg); scroll-padding-top: 90px; color-scheme: dark; scroll-behavior: smooth; }
     body {
