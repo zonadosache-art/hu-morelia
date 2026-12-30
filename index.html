@@ -1658,8 +1658,20 @@ function tierTableHTML(p, qty = 0) {
       const id = res.data; state.cart = []; saveCart();
       if (proof) try { await subirComprobante(proof, id); } catch (e) { toast('Comprobante no subido: ' + friendlyError(e), true); }
       await Promise.all([loadOrders(), loadProducts()]);
-      const order = state.orders.find(o => o.id === id) || { id, folio: '', created_at: new Date().toISOString(), method: $('payMethod').value, items: [], total: 0, paid: false, ...datos };
-      $('checkoutForm').reset(); render(); toast(`Pedido guardado. Folio ${order.folio || id}.`); mostrarTicket(order);
+const fallbackItems = state.cart.map(c => {
+  const p = state.products.find(x => x.id === c.id);
+  return { id: c.id, name: p?.name || 'Producto', qty: c.qty, price: p ? unitPrice(p, c.qty) : 0 };
+});
+const fallbackTotal = fallbackItems.reduce((s, i) => s + i.price * i.qty, 0);
+const order = state.orders.find(o => o.id === id) || {
+  id, folio: 'HM-' + String(id).padStart(4, '0'),
+  created_at: new Date().toISOString(),
+  method: $('payMethod').value,
+  items: fallbackItems,
+  total: fallbackTotal,
+  paid: false,
+  ...datos
+};      $('checkoutForm').reset(); render(); toast(`Pedido guardado. Folio ${order.folio || id}.`); mostrarTicket(order);
     });
     $('fileInput').addEventListener('change', e => {
       const input = e.target, selected = Array.from(input.files);
