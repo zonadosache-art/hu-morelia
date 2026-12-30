@@ -643,7 +643,7 @@
             <input id="payAddress" maxlength="160" required />
           </div>
           <div class="form-group">
-            <label for="payCity">Ciudad, y estado</label>
+            <label for="payCity">Ciudad, colonia, calle y numero y estado</label>
             <input id="payCity" maxlength="100" required />
           </div>
         </div>
@@ -952,7 +952,6 @@ let heroMode = 'live';
       root.setProperty('--petal-fill', lightBg ? adjustHex(theme.bg, -16) : adjustHex(theme.bg, 6));
 
     const thumbSrc = bg || LOGO;
-const thumbSrc = bg || LOGO;
       ['cover', 'brandThumb', 'gateLogo'].forEach(id => {
         if ($(id) && $(id).getAttribute('src') !== thumbSrc) $(id).src = thumbSrc;
       });
