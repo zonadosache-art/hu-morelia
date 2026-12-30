@@ -951,14 +951,14 @@ let heroMode = 'live';
       root.setProperty('--muted', lightBg ? '#5f5646' : '#a89a75');
       root.setProperty('--petal-fill', lightBg ? adjustHex(theme.bg, -16) : adjustHex(theme.bg, 6));
 
-      const src = bg || LOGO;
-      ['cover', 'brandThumb', 'gateLogo'].forEach(id => { if ($(id).getAttribute('src') !== src) $(id).src = src; });
+     ['brandThumb', 'gateLogo'].forEach(id => {
+        if ($(id) && $(id).getAttribute('src') !== LOGO) $(id).src = LOGO;
+      });
 
       const videoUrl = ($('mp4UrlInput').value || localStorage.getItem(VIDEO_STORAGE_KEY) || '').trim();
       const heroEl = $('hero');
-      const useVideo = heroMode === 'video' && videoUrl;
-      const usePhoto = !useVideo && heroMode !== 'live' && !!bg;
-
+      const useVideo = false;
+      const usePhoto = false;
       heroEl.classList.toggle('video-on', useVideo);
       heroEl.classList.toggle('photo', usePhoto);
 
