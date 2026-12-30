@@ -1544,7 +1544,10 @@ let total = 0;
         case 'print': window.print(); break;
         case 'ticket': { const o = state.orders.find(x => x.id === id); if (o) mostrarTicket(o, state.isAdmin); break; }
         case 'pay': run(button, async () => { const n = button.dataset.paid === '1'; check(await db.from('orders').update({ paid: n }).eq('id', id)); await loadOrders(); toast(n ? 'Marcado como pagado' : 'Marcado por pagar'); }); break;
-        case 'edit-product': if (product) { state.editingId = product.id; $('prodName').value = product.name; $('prodPrice').value = product.price; state.editingStock = product.stock ?? null; $('prodStock').value = product.stock ?? ''; $('prodDesc').value = product.description || ''; setPreview(photoUrl(product)); $('productForm').querySelector('h3').textContent = `Editando: ${product.name}`; $('productSubmit').textContent = 'Guardar cambios'; $('cancelEdit').hidden = false; $('productForm').scrollIntoView({ behavior: 'smooth' }); } break;
+        case 'edit-product': if (product) { state.editingId = product.id; $('prodName').value = product.name; $('prodPrice').value = product.price; state.editingStock = product.stock ?? null; $('prodStock').value = product.stock ?? ''; $('prodDesc').value = product.description || '';
+                                            $('prodMayoreo').value = Array.isArray(product.mayoreo)
+  ? product.mayoreo.map(t => `${t.min}=${t.price}`).join('\n')
+  : '';setPreview(photoUrl(product)); $('productForm').querySelector('h3').textContent = `Editando: ${product.name}`; $('productSubmit').textContent = 'Guardar cambios'; $('cancelEdit').hidden = false; $('productForm').scrollIntoView({ behavior: 'smooth' }); } break;
         case 'cancel-edit': resetProductForm(); break;
         case 'logout': run(button, async () => { check(await db.auth.signOut({ scope: 'local' })); toast('Sesión cerrada'); }); break;
         case 'delete-product': if (product && confirm(`¿Quitar ${product.name}?`)) run(button, async () => { check(await db.from('products').delete().eq('id', id).select().single()); await removeImage(product.image_path); if (state.editingId === id) resetProductForm(); await loadProducts(); toast('Producto quitado'); }); break;
