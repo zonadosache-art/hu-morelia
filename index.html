@@ -951,9 +951,10 @@ let heroMode = 'live';
       root.setProperty('--muted', lightBg ? '#5f5646' : '#a89a75');
       root.setProperty('--petal-fill', lightBg ? adjustHex(theme.bg, -16) : adjustHex(theme.bg, 6));
 
-     ['brandThumb', 'gateLogo'].forEach(id => {
-        if ($(id) && $(id).getAttribute('src') !== LOGO) $(id).src = LOGO;
-      });
+    const thumbSrc = bg || LOGO;
+['brandThumb', 'gateLogo'].forEach(id => {
+  if ($(id) && $(id).getAttribute('src') !== thumbSrc) $(id).src = thumbSrc;
+});
 
       const videoUrl = ($('mp4UrlInput').value || localStorage.getItem(VIDEO_STORAGE_KEY) || '').trim();
       const heroEl = $('hero');
