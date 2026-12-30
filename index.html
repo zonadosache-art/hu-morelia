@@ -957,8 +957,8 @@ let heroMode = 'live';
 
       const videoUrl = ($('mp4UrlInput').value || localStorage.getItem(VIDEO_STORAGE_KEY) || '').trim();
       const heroEl = $('hero');
-      const useVideo = false;
-      const usePhoto = false;
+     const useVideo = heroMode === 'video' && videoUrl;
+      const usePhoto = !useVideo && heroMode === 'auto' && !!bg;
       heroEl.classList.toggle('video-on', useVideo);
       heroEl.classList.toggle('photo', usePhoto);
 
