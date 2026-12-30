@@ -882,6 +882,30 @@ let heroMode = 'live';
     const setHTML = (id, html) => { if ($(id).__html !== html) { $(id).__html = html; $(id).innerHTML = html; } };
     const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const money = n => Number(n).toLocaleString(LOCALE, { style: 'currency', currency: MONEDA });
+    // Devuelve el precio unitario según la cantidad en el carrito
+function unitPrice(p, qty = 1) {
+  const base = Number(p.price) || 0;
+  const tiers = Array.isArray(p.mayoreo) ? [...p.mayoreo] : [];
+  const applied = tiers
+    .filter(t => qty >= Number(t.min))
+    .sort((a, b) => Number(b.min) - Number(a.min))[0];
+  return applied ? Number(applied.price) : base;
+}
+
+// Dibuja la tablita de precios por volumen dentro de la tarjeta
+function tierTableHTML(p, qty = 0) {
+  const tiers = Array.isArray(p.mayoreo) ? [...p.mayoreo] : [];
+  if (!tiers.length) return '';
+  const sorted = tiers.sort((a, b) => Number(a.min) - Number(b.min));
+  const current = unitPrice(p, qty || 1);
+  return `<div class="tier-list">
+    <span class="tier-pill ${qty < sorted[0].min ? 'active' : ''}">1+ pza <b>${money(p.price)}</b></span>
+    ${sorted.map(t => {
+      const label = Number(t.min) >= 50 ? '50+ pzas' : `${t.min}+ pzas`;
+      return `<span class="tier-pill ${qty >= t.min && current === Number(t.price) ? 'active' : ''}">${label} <b>${money(t.price)}</b></span>`;
+    }).join('')}
+  </div>`;
+}
     const userName = () => state.user?.user_metadata?.name || state.user?.email || '';
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
