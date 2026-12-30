@@ -854,8 +854,7 @@ const LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     let coverUrl = '';
     let smokeColorRgb = [212, 175, 55];
     let gridDone = false;
-    let heroMode = 'auto'; // 'auto' | 'live' | 'video'
-
+let heroMode = 'live';
     const setHTML = (id, html) => { if ($(id).__html !== html) { $(id).__html = html; $(id).innerHTML = html; } };
     const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const money = n => Number(n).toLocaleString(LOCALE, { style: 'currency', currency: MONEDA });
