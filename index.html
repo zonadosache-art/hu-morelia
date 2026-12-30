@@ -1469,6 +1469,16 @@ let total = 0;
       const newPath = photo ? await uploadImage(photo, 'producto', 1200) : '';
       const values = { name, price, description: $('prodDesc').value.trim(), image_path: newPath || old?.image_path || '' };
       if (stock !== (state.editingStock ?? null)) values.stock = stock;
+      const mayoreo = $('prodMayoreo').value.split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [min, pr] = line.split('=').map(s => Number(s.trim()));
+          return min > 1 && pr >= 0 ? { min, price: pr } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.min - b.min);
+      values.mayoreo = mayoreo;
       try {
         check(await (editingId ? db.from('products').update(values).eq('id', editingId) : db.from('products').insert(values)).select().single());
       } catch (e) { await removeImage(newPath); throw e; }
